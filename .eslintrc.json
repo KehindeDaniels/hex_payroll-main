@@ -1,0 +1,23 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript",
+    "next",
+    "prettier",
+    "plugin:@tanstack/eslint-plugin-query/recommended",
+    "plugin:react-hooks/recommended-legacy"
+  ],
+  "plugins": ["@tanstack/query"],
+  "rules": {
+    "@typescript-eslint/no-empty-interface": [
+      "error",
+      {
+        "allowSingleExtends": true
+      }
+    ],
+    "react-hooks/rules-of-hooks": "error",
+    "@typescript-eslint/no-empty-object-type": "off",
+    "@typescript-eslint/no-unused-vars": "off",
+    "@typescript-eslint/no-explicit-any": "off"
+  }
+}

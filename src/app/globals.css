@@ -1,0 +1,357 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Supreme";
+  src: url(../../public/Supreme-Regular.woff2) format("woff2");
+  font-weight: 400;
+}
+
+.font-supreme {
+  font-family: "Supreme", sans-serif;
+}
+
+.rdp-vhidden {
+  @apply hidden;
+}
+
+/* body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+} */
+
+/* @layer base {
+  * {
+    @apply overflow-hidden;
+  }
+} */
+
+/* For Webkit browsers (Chrome, Safari, Edge) */
+/* ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+} */
+
+/* Track */
+/* ::-webkit-scrollbar-track { */
+/* box-shadow: inset 0 0 5px grey; */
+/* background: #f0f0f0; */
+/* border-radius: 10px; */
+/* box-shadow: inset 0 0 5px grey; */
+/* } */
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #0b0527;
+}
+
+.input-gradient {
+  border-image: none;
+  transition: border-image 0.3s ease-in-out;
+}
+
+.input-gradient:hover,
+.input-gradient:focus {
+  border-image: linear-gradient(
+      90deg,
+      #890bff 0%,
+      #9b1afd 14.29%,
+      #ab26fb 28.57%,
+      #b932fa 42.86%,
+      #c63ef8 57.14%,
+      #d24af7 71.43%,
+      #dd55f7 85.71%,
+      #e761f6 100%
+    )
+    1;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: 0; /* Firefox */
+  }
+
+  .rotation {
+    transform-origin: center;
+    animation: rotating 1s forwards 0s infinite;
+    -webkit-animation: rotating 1s forwards 0s infinite;
+  }
+}
+
+.perspective {
+  perspective: 1000px;
+}
+.background-frame {
+  background-image: url("/frame.svg");
+}
+.wave {
+  transition: all 0.3s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  -moz-transition: all 0.3s ease-in-out;
+  -ms-transition: all 0.3s ease-in-out;
+  -o-transition: all 0.3s ease-in-out;
+  animation: wave 0.5s ease-in-out 0s infinite alternate;
+  -webkit-animation: wave 0.5s ease-in-out 0s infinite alternate;
+  transform-origin: center;
+}
+
+.animate-card {
+  opacity: 1;
+  transform-origin: bottom;
+  transform: rotateX(0deg) translateY(0px);
+  -webkit-transform: rotateX(0deg) translateY(0px);
+  -moz-transform: rotateX(0deg) translateY(0px);
+  -ms-transform: rotateX(0deg) translateY(0px);
+  -o-transform: rotateX(0deg) translateY(0px);
+}
+
+.animate-card-1 {
+  animation: card-down 2s 0s infinite normal;
+  -webkit-animation: card-down 2s 0s infinite normal;
+  transform-origin: top;
+}
+.animate-card-12 {
+  transform: translateY(48px) scale(1.1);
+  -webkit-transform: translateY(48px) scale(1.1);
+  -moz-transform: translateY(48px) scale(1.1);
+  -ms-transform: translateY(48px) scale(1.1);
+  -o-transform: translateY(48px) scale(1.1);
+  animation: card-flip 2s 2s infinite normal;
+  -webkit-animation: card-flip 2s 2s infinite normal;
+  visibility: hidden;
+  opacity: 1;
+}
+/* .animate-card-2 {
+  animation: card-down 4s forwards 8s infinite normal;
+  -webkit-animation: card-down 4s forwards 8s infinite normal;
+} */
+
+@keyframes card-down {
+  0% {
+    transform: rotateX(0deg) translateY(0px);
+    -webkit-transform: rotateX(0deg) translateY(0px);
+    -moz-transform: rotateX(0deg) translateY(0px);
+    -ms-transform: rotateX(0deg) translateY(0px);
+    -o-transform: rotateX(0deg) translateY(0px);
+  }
+  30% {
+    transform: rotateX(0deg) translateY(15px) scale(1.05);
+    -webkit-transform: rotateX(0deg) translateY(15px) scale(1.05);
+    -moz-transform: rotateX(0deg) translateY(15px) scale(1.05);
+    -ms-transform: rotateX(0deg) translateY(15px) scale(1.05);
+    -o-transform: rotateX(0deg) translateY(15px) scale(1.05);
+    transform-origin: top;
+  }
+  60% {
+    transform: rotateX(0deg) translateY(15px) scale(1.1);
+    -webkit-transform: rotateX(0deg) translateY(15px) scale(1.1);
+    -moz-transform: rotateX(0deg) translateY(15px) scale(1.1);
+    -ms-transform: rotateX(0deg) translateY(15px) scale(1.1);
+    -o-transform: rotateX(0deg) translateY(15px) scale(1.1);
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0deg) translateY(15px) scale(1.1);
+    -webkit-transform: rotateX(0deg) translateY(15px) scale(1.1);
+    -moz-transform: rotateX(0deg) translateY(15px) scale(1.1);
+    -ms-transform: rotateX(0deg) translateY(15px) scale(1.1);
+    -o-transform: rotateX(0deg) translateY(15px) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes card-flip {
+  0% {
+    transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -webkit-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -moz-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -ms-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -o-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    visibility: visible;
+  }
+  1% {
+    transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -webkit-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -moz-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -ms-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -o-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    visibility: visible;
+  }
+  50% {
+    transform: rotateX(-50deg) translateY(48px) scale(1.1);
+    -webkit-transform: rotateX(-50deg) translateY(48px) scale(1.1);
+    -moz-transform: rotateX(-50deg) translateY(48px) scale(1.1);
+    -ms-transform: rotateX(-50deg) translateY(48px) scale(1.1);
+    -o-transform: rotateX(-50deg) translateY(48px) scale(1.1);
+    transform-origin: bottom;
+    visibility: visible;
+  }
+  70% {
+    transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -webkit-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -moz-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -ms-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -o-transform: rotateX(0deg) translateY(48px) scale(1.1);
+  }
+  80% {
+    transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -webkit-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -moz-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -ms-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -o-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -webkit-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -moz-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -ms-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    -o-transform: rotateX(0deg) translateY(48px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes wave {
+  0% {
+    transform: rotate(-10deg);
+    -webkit-transform: rotate(-10deg);
+    -moz-transform: rotate(-10deg);
+    -ms-transform: rotate(-10deg);
+    -o-transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(10deg);
+    -webkit-transform: rotate(10deg);
+    -moz-transform: rotate(10deg);
+    -ms-transform: rotate(10deg);
+    -o-transform: rotate(10deg);
+  }
+}
+
+.sk_bg {
+  animation-duration: 1s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: infinite;
+  animation-name: sk_bg_animation;
+  animation-timing-function: linear;
+  background: #f6f7f8;
+  background: linear-gradient(to right, #eee 8%, #ddd 18%, #eee 33%);
+  background-size: 800px 104px;
+  position: relative;
+}
+
+@keyframes sk_bg_animation {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+@keyframes rotating {
+  0% {
+    transform: rotate(0deg);
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+  }
+}

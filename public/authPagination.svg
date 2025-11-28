@@ -1,0 +1,18 @@
+<svg width="69" height="5" viewBox="0 0 69 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="30" height="5" rx="2.5" fill="url(#paint0_linear_554_5453)"/>
+<circle cx="40.5" cy="2.5" r="2.5" fill="#D9D9D9"/>
+<circle cx="53.5" cy="2.5" r="2.5" fill="#D9D9D9"/>
+<circle cx="66.5" cy="2.5" r="2.5" fill="#D9D9D9"/>
+<defs>
+<linearGradient id="paint0_linear_554_5453" x1="0" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#890BFF"/>
+<stop offset="0.142857" stop-color="#9B1AFD"/>
+<stop offset="0.285714" stop-color="#AB26FB"/>
+<stop offset="0.428571" stop-color="#B932FA"/>
+<stop offset="0.571429" stop-color="#C63EF8"/>
+<stop offset="0.714286" stop-color="#D24AF7"/>
+<stop offset="0.857143" stop-color="#DD55F7"/>
+<stop offset="1" stop-color="#E761F6"/>
+</linearGradient>
+</defs>
+</svg>

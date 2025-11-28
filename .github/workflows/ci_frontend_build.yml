@@ -1,0 +1,62 @@
+name: frontend-build
+
+on:
+  pull_request:
+    branches:
+      - dev
+  push:
+    branches:
+      - infra
+
+jobs:
+  building:
+    name: "Run Frontend Build"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: "Checkout Repository"
+        uses: actions/checkout@v2
+
+      - name: "Setting up Node.js"
+        uses: actions/setup-node@v3
+
+      - name: "Install specific version of corepack to fix signature verification issues"
+        run: npm install -g corepack@0.31.0 && corepack --version
+
+      - name: Installing pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@latest --activate
+
+      - name: Installing Dependencies
+        run: pnpm install
+      # - name: checking cache
+      #   uses: actions/cache@v4
+      #   with:
+      #     path: |
+      #       ~/.npm
+      #       ${{ github.workspace }}/.next/cache
+      #     # Generate a new cache whenever packages or source files change.
+      #     key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
+      #     # If source files changed but packages didn't, rebuild from a prior cache.
+      #     restore-keys: |
+      #       ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+
+      - name: "Building project"
+        run: |
+          pnpm run build
+          echo "Build successful"
+
+      - name: "Installing PM2"
+        run: |
+          echo "Installing PM2..."
+          sudo npm install -g pm2
+          echo "PM2 installed successfully"
+
+      - name: "Starting frontend server"
+        run: |
+          pm2 start pnpm --name "frontend" -- run dev
+          echo "Server started successfully"
